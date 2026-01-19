@@ -15,20 +15,11 @@ class CustomerSeeder extends Seeder
     {
         $customers = [
             [
-                'name' => 'Benjie Lenteria',
-                'email' => 'benjielenteria@yahoo.com',
-                'phone' => '09171234567',
+                'name' => 'Asata Ron',
+                'email' => 'aliloyyana@gmail.com',
+                'phone' => '09626622183',
             ],
-            [
-                'name' => 'Lentrix Hawkman',
-                'email' => 'hawkmanlentrix@gmail.com',
-                'phone' => '09179876543',
-            ],
-            [
-                'name' => 'Lentrix of MDC',
-                'email' => 'lentrix@materdeicollege.com',
-                'phone' => '09221234567',
-            ],
+
 
         ];
 

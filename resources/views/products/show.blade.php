@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $product->name }} - {{ config('app.name', 'Laravel') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        .main-card{ background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,250,252,1) 100%); box-shadow: 0 12px 40px rgba(16,24,40,0.06); border-radius: 12px; border: 1px solid rgba(27,27,24,0.04); }
+        .cta-btn{ background: linear-gradient(90deg,#3b82f6,#06b6d4); color:#fff !important; padding:.5rem .9rem; border-radius:10px; box-shadow:0 10px 30px rgba(6,182,212,0.08); transition:transform .16s ease; }
+        .cta-btn:hover{ transform: translateY(-3px); }
+    </style>
 </head>
 <body class="bg-gray-50">
     <div class="min-h-screen">
@@ -35,7 +41,7 @@
                 </div>
             @endif
 
-            <div class="bg-white shadow-md rounded-lg p-8">
+            <div class="bg-white shadow-md rounded-lg p-8 main-card">
                 <div class="flex justify-between items-start mb-6">
                     <div>
                         <h2 class="text-3xl font-bold text-gray-900">{{ $product->name }}</h2>
@@ -95,7 +101,7 @@
                         <form action="{{url('/products/mail-info')}}" method="POST">
                             @csrf
                             <input type="hidden" name="product_id" value="{{ $product->id }}">
-                            <button type="submit" class="inline-flex items-center px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            <button type="submit" class="inline-flex items-center px-6 py-2 cta-btn">
                                 Send to Customers
                             </button>
                         </form>

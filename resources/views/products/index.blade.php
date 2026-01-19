@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Products - {{ config('app.name', 'Laravel') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Custom visual polish (products) -->
+    <style>
+        :root{
+            --accent-from: #3b82f6;
+            --accent-to: #06b6d4;
+            --muted: #6b6b6b;
+        }
+        .main-card{ background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,250,252,1) 100%); box-shadow: 0 12px 40px rgba(16,24,40,0.06); border-radius: 12px; border: 1px solid rgba(27,27,24,0.04); }
+        .cta-btn{ background: linear-gradient(90deg,var(--accent-from),var(--accent-to)); color:#fff !important; padding:.5rem .9rem; border-radius:10px; box-shadow:0 10px 30px rgba(6,182,212,0.08); transition:transform .16s ease,box-shadow .16s ease; }
+        .cta-btn:hover{ transform: translateY(-3px); }
+        .lead{ color:var(--muted); }
+        @media (prefers-color-scheme:dark){ .main-card{ background: linear-gradient(180deg,#0b0b0c 0%,#0a0a0a 100%); box-shadow: 0 12px 40px rgba(0,0,0,0.6); } }
+    </style>
 </head>
-<body class="bg-gray-50">
+<body class="antialiased bg-gradient-to-b from-gray-50 to-white dark:from-[#050505] dark:to-[#000000]">
     <div class="min-h-screen">
         <!-- Navigation -->
         <nav class="bg-white shadow-sm">
@@ -18,7 +32,7 @@
                         </a>
                     </div>
                     <div class="flex items-center gap-4">
-                        <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 cta-btn">
                             Add Product
                         </a>
                     </div>
@@ -36,7 +50,7 @@
             @endif
 
             <!-- Products Table -->
-            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+            <div class="bg-white shadow-md rounded-lg overflow-hidden main-card">
                 <div class="p-6 border-b border-gray-200">
                     <h2 class="text-2xl font-bold text-gray-900">Products</h2>
                 </div>
@@ -92,7 +106,7 @@
                 @else
                     <div class="p-12 text-center">
                         <p class="text-gray-500 text-lg mb-4">No products found</p>
-                        <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        <a href="{{ route('products.create') }}" class="inline-flex items-center px-4 py-2 cta-btn">
                             Create First Product
                         </a>
                     </div>
